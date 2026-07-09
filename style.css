@@ -1,0 +1,89 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Estiliza o corpo da página */
+body {
+  font-family: Arial, sans-serif;
+  background: #dbd8d8; /* cor de fundo suave */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* altura total da tela */
+  margin: 0;
+}
+
+/* Container da calculadora aonde está defenido as cores */
+.calculadora {
+  background: #494a4b;
+  border: 2px groove rgb(0, 0, 0) ;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(87, 86, 86, 0.1); /* sombra leve */
+  width: 300px;
+}
+
+/* Visor onde os números e resultados aparecem (cores das teclas exceto limpar e igualdade)*/
+.display {
+  background: #000000;
+  color: rgb(251, 255, 0); 
+  font-size: 3em;
+  padding: 15px;
+  text-align: right;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  border: 1px solid #fad92059;
+  height: 80px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.display::-webkit-scrollbar {
+  height: 5px;
+}
+
+.display::-webkit-scrollbar-thumb {
+  background: #00000036;
+  border-radius: 3px;
+}
+/*barra de rolagem caso os números ultrapase o visor*/
+
+.botoes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 10px;
+}
+/* 4 colunas iguais de botões */
+/* Estilo padrão dos botões */
+.botoes button {
+  padding: 20px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 15px;
+  cursor:help;
+  background: #fad920;
+  transition: background 0.3s;
+}
+
+/* Efeito ao passar o mouse sobre os botões (altera a cor)*/
+.botoes button:hover {
+  background: #a1d2ff;
+}
+
+/* Botão de igual (=), colorido em verde */
+.botoes button.igual {
+  color: rgb(0, 0, 0);
+  background-color: #7fff00;
+}
+/* Botão de limpar (C), colorido em rosa */
+.botoes button.limpar {
+  color: rgb(0, 0, 0);
+  background-color: #ff0055d3;
+}
+
+/* Adaptação para telas pequenas (celular) */
+@media (max-width: 400px) {
+  .calculadora {
+    width: 90%;
+  }
+}
